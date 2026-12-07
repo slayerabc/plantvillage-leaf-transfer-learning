@@ -1,0 +1,73 @@
+# ==========================================
+# Python & Môi trường ảo
+# ==========================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Dữ liệu (PlantVillage rất nặng - không đẩy lên Git)
+# ==========================================
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Các định dạng ảnh & nén phổ biến
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ==========================================
+# Model Weights & Checkpoints
+# ==========================================
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+*.tflite
+
+# ==========================================
+# Kết quả huấn luyện, Log & Experiment Tracking
+# ==========================================
+results/*
+!results/.gitkeep
+logs/
+runs/
+wandb/
+mlruns/
+*.log
+*.tfevents*
+
+# ==========================================
+# Jupyter Notebooks & EDA
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# IDE, OS & Biến môi trường nhạy cảm
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*

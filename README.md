@@ -1,1 +1,0 @@
-# plantvillage-leaf-transfer-learning
