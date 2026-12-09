@@ -2,9 +2,9 @@ from pathlib import Path
 import torch
 
 
-class Trainer:
+class TrainEngine:
     def __init__(self, model, train_loader, val_loader, optimizer, loss_fn, device,
-                 ckpt_dir="models", scheduler=None):
+                 ckpt_dir="models", scheduler=None, patience = 7):
         self.model = model.to(device)
         self.train_loader = train_loader
         self.val_loader = val_loader
@@ -16,6 +16,8 @@ class Trainer:
         self.ckpt_dir.mkdir(parents=True, exist_ok=True)
         self.history = {"train_loss": [], "train_acc": [], "val_loss": [], "val_acc": []}
         self.best_val_acc = 0.0
+        self.patience = patience
+        self.bad_epochs = 0
 
     def _run_epoch(self, loader, train: bool):
         self.model.train(train)
@@ -56,10 +58,17 @@ class Trainer:
             print(f"train loss {tr_loss:.4f} acc {tr_acc:.4f} | val loss {va_loss:.4f} acc {va_acc:.4f}")
 
             self._save(epoch, "last.pth")
+
             if va_acc > self.best_val_acc:
                 self.best_val_acc = va_acc
+                self.bad_epochs = 0
                 self._save(epoch, "best.pth")
                 print("  New best model saved!")
+            else:
+                self.bad_epochs += 1
+                if self.bad_epochs >= self.patience:
+                    print(f"Early stopping at epoch {epoch}.")
+                    break
 
         print("Done!")
         return self.history

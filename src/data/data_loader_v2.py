@@ -1,10 +1,9 @@
 import torch
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader, Dataset
-from sklearn.model_selection import train_test_split
 import os
 
-SHAPE = (224, 224)  
+SHAPE = (128, 128)  
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 ROTATION = 15
@@ -50,6 +49,7 @@ class LeafDiseasesDataset():
         return self._dataset.classes
 
     def _split_dataset(self):
+        from sklearn.model_selection import train_test_split
         train_val_indices, test_indices = train_test_split(
             range(len(self._dataset)),
             test_size=self.test_size,
@@ -71,10 +71,9 @@ class LeafDiseasesDataset():
 
         return train_subset, val_subset, test_subset
 
-    def get_dataloaders(self, batch_size=32, num_workers=0, pin_memory=None):
+    def get_dataloaders(self, batch_size=64, num_workers=3, pin_memory=None):
         if pin_memory is None:
             pin_memory = torch.cuda.is_available()
-            num_workers = min(num_workers, os.cpu_count() or 1)
 
         train_subset, val_subset, test_subset = self._split_dataset()
 
@@ -86,30 +85,19 @@ class LeafDiseasesDataset():
         test_dataset = TransformedSubset(test_subset, eval_transform)
 
         train_loader = DataLoader(
-            train_dataset,
-            batch_size=batch_size,
-            shuffle=True,
-            num_workers=num_workers,
-            pin_memory=pin_memory,
+            train_dataset, batch_size=batch_size, shuffle=True,
+            num_workers=num_workers, pin_memory=pin_memory,
             persistent_workers=num_workers > 0,
         )
+        # val/test: ít ảnh, không augmentation -> chạy ngay trong tiến trình chính, đỡ tốn RAM
         val_loader = DataLoader(
-            val_dataset,
-            batch_size=batch_size,
-            shuffle=False,
-            num_workers=num_workers,
-            pin_memory=pin_memory,
-            persistent_workers=num_workers > 0,
+            val_dataset, batch_size=batch_size, shuffle=False,
+            num_workers=0, pin_memory=pin_memory,
         )
         test_loader = DataLoader(
-            test_dataset,
-            batch_size=batch_size,
-            shuffle=False,
-            num_workers=num_workers,
-            pin_memory=pin_memory,
-            persistent_workers=num_workers > 0,
+            test_dataset, batch_size=batch_size, shuffle=False,
+            num_workers=0, pin_memory=pin_memory,
         )
-        
         return train_loader, val_loader, test_loader
 
 
