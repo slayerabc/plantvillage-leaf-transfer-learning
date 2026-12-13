@@ -57,6 +57,12 @@ Fine-tuning improves every one of these classes. The two corn diseases remain th
 
 The ten pairs above account for 39 of the roughly 57 misclassified test images (about 68%). The largest confusion is between two corn diseases: Cercospora leaf spot / Gray leaf spot is predicted as Northern Leaf Blight (9 images, 11.7% of that class) and the reverse happens for 6 images. Most of the remaining errors stay within the same crop, mainly tomato, where Target Spot appears as the wrong prediction in three of the ten pairs (11 images, coming from Early blight, Septoria leaf spot and Spider mites).
 
+1. **Similar symptom patterns**: Corn and tomato leaves show visually similar disease symptoms in terms of shape, distribution, and severity, making different disease classes difficult to distinguish.
+
+2. **Limited leaf visibility**: Many images show only a partial view of the leaf, while some symptoms are widespread or partially obscured.
+
+3. **Image quality and lighting**: Similar backgrounds across corn images and poor lighting conditions in some tomato images reduce the visibility of distinctive symptoms.
+
 ## Dataset
 
 - PlantVillage, 39 classes (38 crop/disease classes plus `Background_without_leaves`), about 55,000 images.
