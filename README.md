@@ -68,7 +68,7 @@ The ten pairs above account for 39 of the roughly 57 misclassified test images (
 - PlantVillage, 39 classes (38 crop/disease classes plus `Background_without_leaves`), about 55,000 images.
 - Split: 70% train / 15% validation / 15% test, stratified by class, `random_state=42`.
 - Train augmentation: random horizontal flip (p=0.5) and random rotation (15 degrees). Validation and test use resize and normalisation only (ImageNet mean/std).
-- The dataset is not stored in this repo. Download it and place it at `data/raw/Plant_leave_diseases_dataset/` (one sub-folder per class): `https://data.mendeley.com/datasets/tywbtsjrjv/1`.
+- The dataset is not stored in this repo. Download it and place it at `data/raw/Plant_leave_diseases_dataset/` (one sub-folder per class): `https://data.mendeley.com/datasets/tywbtsjrjv/1` (without augmentation version).
 
 ## Method
 
