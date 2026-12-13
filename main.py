@@ -37,13 +37,13 @@ def run_cnn(dataset, device):
     with open(OUT/"results/cnn_baseline/history.json", "w") as f:
         json.dump(history, f, indent=2)
 
-def run_resnet18(dataset, device):
+def run_resnet18(dataset, device, pretrained= False):
     torch.backends.cudnn.benchmark = True
     print(f"RESNET18:\nUsing device: {device}")
     
     train_loader, val_loader,_ = dataset.get_dataloaders(batch_size=BATCH_SIZE, num_workers=NUM_WORKERS, shape=(224, 224))
 
-    model = build_resnet18(len(dataset.classes))
+    model = build_resnet18(len(dataset.classes), pretrained= pretrained)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)   # nhỏ hơn baseline, vì đang tinh chỉnh
     trainer = TrainEngine(model, train_loader, val_loader, optimizer, torch.nn.CrossEntropyLoss(), device,
                       ckpt_dir=f"{OUT}/models/resnet18", patience=3)
