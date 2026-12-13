@@ -25,6 +25,7 @@ TOP_K = 3
 THRESHOLD = 0.7
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+EXAMPLES = sorted(str(p) for p in (ROOT / "assets" / "examples").glob("*.*"))
 
 
 def build_resnet18(num_classes):
@@ -72,13 +73,17 @@ def predict(image):
 demo = gr.Interface(
     fn=predict,
     inputs=gr.Image(type="pil", label="Leaf image"),
-    outputs=gr.Label(num_top_classes=TOP_K, label="Prediction"),
+    outputs=[
+        gr.Label(num_top_classes=TOP_K, label="Prediction"),   
+        gr.Textbox(label="Note"),                              
+    ],
     title="Plant Leaf Disease Classifier",
     description=(
         "ResNet18 fine-tuned on PlantVillage (39 classes, 224x224 input). "
         "Trained on lab-style photos with a plain background, so photos taken in the field "
         "may be less reliable. The class 'Background without leaves' means no leaf was detected."
     ),
+    examples=EXAMPLES,      
     flagging_mode="never",
 )
 

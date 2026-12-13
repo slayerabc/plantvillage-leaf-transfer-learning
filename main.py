@@ -8,6 +8,7 @@ from pathlib import Path
 from torchvision import models
 import torch.nn as nn
 import torch
+import random, shutil
 
 EPOCH = 30
 OUT = Path(__file__).resolve().parents[1]
@@ -119,8 +120,25 @@ def main():
     evaluate_cnn(dataset, device)
     evaluate_resnet18(dataset, device)
 
-    
+
+def save_testdataset():
+    ds = LeafDiseasesDataset(f"{OUT}/data/raw/Plant_leave_diseases_dataset")
+    _, _, test = ds._split_dataset()                 # seed 42: đúng tập test lúc đánh giá
+    samples = ds._dataset.samples
+
+    random.seed(0)
+    out = Path(f"{OUT}/assests/examples"); out.mkdir(parents=True, exist_ok=True)
+    chosen, seen = [], set()
+    for i in random.sample(list(test.indices), len(test.indices)):
+        path, label = samples[i]
+        if label not in seen:                        # mỗi ảnh một loại khác nhau
+            seen.add(label); chosen.append(path)
+        if len(chosen) == 4:
+            break
+    for p in chosen:
+        shutil.copy(p, out / f"{Path(p).parent.name}__{Path(p).name}")
+    print(*sorted(out.iterdir()), sep="\n")
 
     
 if __name__ == "__main__":
-    main()
+    save_testdataset()
