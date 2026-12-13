@@ -21,9 +21,7 @@ data/processed/*
 !data/**/.gitkeep
 
 # Các định dạng ảnh & nén phổ biến
-*.jpg
 *.jpeg
-*.png
 *.bmp
 *.tiff
 *.zip
