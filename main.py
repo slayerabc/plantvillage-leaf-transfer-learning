@@ -39,18 +39,18 @@ def run_cnn(dataset, device):
 
 def run_resnet18(dataset, device, pretrained= False):
     torch.backends.cudnn.benchmark = True
-    print(f"RESNET18:\nUsing device: {device}")
+    print(f"resnet18_pretrained:\nUsing device: {device}")
     
     train_loader, val_loader,_ = dataset.get_dataloaders(batch_size=BATCH_SIZE, num_workers=NUM_WORKERS, shape=(224, 224))
 
     model = build_resnet18(len(dataset.classes), pretrained= pretrained)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)   # nhỏ hơn baseline, vì đang tinh chỉnh
     trainer = TrainEngine(model, train_loader, val_loader, optimizer, torch.nn.CrossEntropyLoss(), device,
-                      ckpt_dir=f"{OUT}/models/resnet18", patience=3)
+                      ckpt_dir=f"{OUT}/models/resnet18_pretrained", patience=3)
     history = trainer.train(8)
 
-    (OUT/"results/resnet18").mkdir(parents=True, exist_ok=True)
-    with open(OUT/"results/resnet18/history.json", "w") as f:
+    (OUT/"results/resnet18_pretrained").mkdir(parents=True, exist_ok=True)
+    with open(OUT/"results/resnet18_pretrained/history.json", "w") as f:
         json.dump(history, f, indent=2)
 
 def evaluate_cnn(dataset, device):
@@ -84,7 +84,7 @@ def evaluate_cnn(dataset, device):
 
 def evaluate_resnet18(dataset, device):
     model = build_resnet18(len(dataset.classes), pretrained=False).to(device)
-    ckpt = torch.load(f"{OUT}/models/resnet18/best.pth", weights_only=True, map_location=device)
+    ckpt = torch.load(f"{OUT}/models/resnet18_pretrained/best.pth", weights_only=True, map_location=device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
 
@@ -98,7 +98,7 @@ def evaluate_resnet18(dataset, device):
             metrics.update(model(X.to(device)), y)
 
     # 4. Kết quả
-    RES = f"{OUT}/results/resnet18"
+    RES = f"{OUT}/results/resnet18_pretrained"
     result = metrics.compute()
     print(result)
     print(metrics.per_class().round(3).sort_values("f1").head(10))
