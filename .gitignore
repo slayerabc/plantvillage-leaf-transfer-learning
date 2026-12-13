@@ -46,8 +46,6 @@ models/*
 # ==========================================
 # Kết quả huấn luyện, Log & Experiment Tracking
 # ==========================================
-results/*
-!results/.gitkeep
 logs/
 runs/
 wandb/

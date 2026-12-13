@@ -1,0 +1,12 @@
+{
+  "num_samples": 8318,
+  "accuracy": 0.9841308006732388,
+  "precision_macro": 0.9794371720622493,
+  "recall_macro": 0.9805530944393437,
+  "f1_macro": 0.9797115165646463,
+  "precision_weighted": 0.9843958179589046,
+  "recall_weighted": 0.9841308006732388,
+  "f1_weighted": 0.9840843197017968,
+  "roc_auc_macro": 0.9999334619710376,
+  "roc_auc_weighted": 0.9999344531440026
+}
