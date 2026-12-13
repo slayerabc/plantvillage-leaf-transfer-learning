@@ -1,6 +1,6 @@
 import os
 from src.data.data_loader_v2 import LeafDiseasesDataset
-from src.models.cnn import CNN, load_checkpoint
+from src.models.cnn import CNN
 from src.engine.train import TrainEngine
 from src.engine.evaluate import EvaluateEngine
 import json
@@ -112,7 +112,7 @@ def evaluate_resnet18(dataset, device):
 
 
 def main():
-    device = torch.device("cude" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dataset = LeafDiseasesDataset(f"{OUT}/raw/Plant_leave_diseases_dataset")
     run_cnn(dataset, device)
     run_resnet18(dataset, device)
