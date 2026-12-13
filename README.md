@@ -36,9 +36,26 @@ Fine-tuning improves every one of these classes. The two corn diseases remain th
 
 ![Confusion matrix](results/resnet18_pretrained/confusion_matrix.png)
 
+### Most frequent confusions (ResNet18 pretrained, test set)
+
+| # | True class | Predicted as | Errors | Images in true class | Share of true class |
+|---|---|---|---|---|---|
+| 1 | Corn - Cercospora leaf spot / Gray leaf spot | Corn - Northern Leaf Blight | 9 | 77 | 11.7% |
+| 2 | Corn - Northern Leaf Blight | Corn - Cercospora leaf spot / Gray leaf spot | 6 | 148 | 4.1% |
+| 3 | Tomato - Early blight | Tomato - Target Spot | 6 | 150 | 4.0% |
+| 4 | Tomato - Septoria leaf spot | Tomato - Target Spot | 3 | 266 | 1.1% |
+| 5 | Tomato - Target Spot | Tomato - Spider mites | 3 | 211 | 1.4% |
+| 6 | Tomato - Bacterial spot | Tomato - Yellow Leaf Curl Virus | 3 | 319 | 0.9% |
+| 7 | Apple - healthy | Blueberry - healthy | 3 | 247 | 1.2% |
+| 8 | Corn - Common rust | Corn - Northern Leaf Blight | 2 | 179 | 1.1% |
+| 9 | Potato - Late blight | Tomato - Late blight | 2 | 150 | 1.3% |
+| 10 | Tomato - Spider mites | Tomato - Target Spot | 2 | 251 | 0.8% |
+
+*Share of true class = errors in the pair / number of test images of the true class. Total test errors: about 57 out of 8,318.*
+
 ### Error analysis
 
-`<fill in 3-4 sentences after looking at confusion_matrix.png and the misclassified images: which classes are confused with each other, and a plausible reason (similar lesions on the same crop, blurry image, ...)>`
+The ten pairs above account for 39 of the roughly 57 misclassified test images (about 68%). The largest confusion is between two corn diseases: Cercospora leaf spot / Gray leaf spot is predicted as Northern Leaf Blight (9 images, 11.7% of that class) and the reverse happens for 6 images. Most of the remaining errors stay within the same crop, mainly tomato, where Target Spot appears as the wrong prediction in three of the ten pairs (11 images, coming from Early blight, Septoria leaf spot and Spider mites).
 
 ## Dataset
 
