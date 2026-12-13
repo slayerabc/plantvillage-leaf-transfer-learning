@@ -22,6 +22,7 @@ IMG_SIZE = (224, 224)
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 TOP_K = 3
+THRESHOLD = 0.7
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -56,14 +57,17 @@ def pretty(name: str) -> str:
 
 
 @torch.no_grad()
-def predict(image: Image.Image):
+def predict(image):
     if image is None:
-        return {}
-    x = TRANSFORM(image.convert("RGB")).unsqueeze(0).to(DEVICE) # pyright: ignore[reportAttributeAccessIssue]
+        return {}, ""
+    x = TRANSFORM(image.convert("RGB")).unsqueeze(0).to(DEVICE)
     probs = torch.softmax(MODEL(x), dim=1)[0]
     top = probs.topk(TOP_K)
-    return {pretty(CLASSES[i]): float(p) for p, i in zip(top.values, top.indices)}
-
+    result = {pretty(CLASSES[i]): float(p) for p, i in zip(top.values, top.indices)}
+    note = ""
+    if float(top.values[0]) < THRESHOLD:
+        note = "Low confidence: this may not be one of the 39 supported classes."
+    return result, note
 
 demo = gr.Interface(
     fn=predict,
