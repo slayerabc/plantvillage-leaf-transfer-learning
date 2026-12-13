@@ -71,14 +71,14 @@ class LeafDiseasesDataset():
 
         return train_subset, val_subset, test_subset
 
-    def get_dataloaders(self, batch_size=64, num_workers=3, pin_memory=None):
+    def get_dataloaders(self, batch_size=64, num_workers=3, pin_memory=None, shape= SHAPE):
         if pin_memory is None:
             pin_memory = torch.cuda.is_available()
 
         train_subset, val_subset, test_subset = self._split_dataset()
 
-        train_transform = build_transform(train=True)
-        eval_transform = build_transform(train=False)
+        train_transform = build_transform(train=True, shape= shape)
+        eval_transform = build_transform(train=False, shape= shape)
 
         train_dataset = TransformedSubset(train_subset, train_transform)
         val_dataset = TransformedSubset(val_subset, eval_transform)
