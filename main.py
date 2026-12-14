@@ -11,7 +11,7 @@ import torch
 import random, shutil
 
 EPOCH = 30
-OUT = Path(__file__).resolve().parents[1]
+OUT = Path(__file__).resolve().parents[0]
 BATCH_SIZE = 64
 NUM_WORKERS = 4
 
@@ -114,7 +114,7 @@ def evaluate_resnet18(dataset, device):
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    dataset = LeafDiseasesDataset(f"{OUT}/raw/Plant_leave_diseases_dataset")
+    dataset = LeafDiseasesDataset(f"{OUT}/data/raw/Plant_leave_diseases_dataset")
     run_cnn(dataset, device)
     run_resnet18(dataset, device)
     evaluate_cnn(dataset, device)
@@ -141,4 +141,4 @@ def save_testdataset():
 
     
 if __name__ == "__main__":
-    save_testdataset()
+    main()
