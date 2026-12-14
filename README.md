@@ -88,17 +88,26 @@ The ten pairs above account for 39 of the roughly 57 misclassified test images (
 
 ### Setup
 
+1. Clone the repository
 ```bash
-# 1. Create and activate a virtual environment
+git clone https://github.com/slayerabc/plantvillage-leaf-transfer-learning.git
+cd plantvillage-leaf-transfer-learning
+```
+
+2. Create and activate a virtual environment
+```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows (PowerShell/CMD)
 # source .venv/bin/activate     # Linux / macOS
+```
 
-# 2. Install PyTorch first (GPU build: https://pytorch.org/get-started/locally/)
-#    CPU only (enough for the demo):
+3. Install PyTorch first (GPU build only for trainning: https://pytorch.org/get-started/locally/)
+```bash
 python -m pip install torch torchvision
+```
 
-# 3. Install the remaining dependencies
+4. Install the remaining dependencies
+```bash
 python -m pip install -r requirements.txt
 ```
 
