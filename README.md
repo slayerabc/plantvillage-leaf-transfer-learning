@@ -86,17 +86,39 @@ The ten pairs above account for 39 of the roughly 57 misclassified test images (
 
 ## Run it
 
-```bash
-python -m venv .venv
-.venv/Scripts/activate
-python -m pip install -r requirements.txt
+### Setup
 
-# Demo (needs models/resnet18_pretrained/best.pth and classes.json)
+```bash
+# 1. Create and activate a virtual environment
+python -m venv .venv
+.venv\Scripts\activate          # Windows (PowerShell/CMD)
+# source .venv/bin/activate     # Linux / macOS
+
+# 2. Install PyTorch first (GPU build: https://pytorch.org/get-started/locally/)
+#    CPU only (enough for the demo):
+python -m pip install torch torchvision
+
+# 3. Install the remaining dependencies
+python -m pip install -r requirements.txt
+```
+
+### Run the demo
+
+Download the pretrained checkpoint (~45 MB, not stored in git) from
+[Google Drive](https://drive.google.com/file/d/1INIO0K-T2pQDL0JD8jlY2_6s0upQXGxI/view?usp=sharing)
+and put it at `models/resnet18_pretrained/best.pth`. `classes.json` is already in the repo.
+
+```bash
 python -m app.app
 ```
 
-Pretrained checkpoint (~45 MB, not stored in git): `https://drive.google.com/file/d/1INIO0K-T2pQDL0JD8jlY2_6s0upQXGxI/view?usp=sharing`. Put it at `models/resnet18_pretrained/best.pth`.
+Then open http://127.0.0.1:7860. Run the command from the project root.
 
+### Run the tests
+
+```bash
+python -m pytest tests/ -v
+```
 ## Repository structure
 
 ```
