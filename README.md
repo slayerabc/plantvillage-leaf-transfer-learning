@@ -113,7 +113,7 @@ python -m pip install -r requirements.txt
 
 ### Run the demo
 
-Download the pretrained checkpoint (~45 MB, not stored in git) from
+Download the pretrained checkpoint (~128 MB, not stored in git) from
 [Google Drive](https://drive.google.com/file/d/1INIO0K-T2pQDL0JD8jlY2_6s0upQXGxI/view?usp=sharing)
 and put it at `models/resnet18_pretrained/best.pth`. `classes.json` is already in the repo.
 
