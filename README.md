@@ -87,7 +87,7 @@ The ten pairs above account for 39 of the roughly 57 misclassified test images (
 ## Run it
 
 ```bash
-python -m .venv venv
+python -m venv .venv
 .venv/Scripts/activate
 python -m pip install -r requirements.txt
 
